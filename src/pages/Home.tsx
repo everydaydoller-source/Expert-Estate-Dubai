@@ -113,21 +113,12 @@ export const Home: React.FC<HomeProps> = ({ onOpenEnquire }) => {
       <section className="relative min-h-[92vh] lg:min-h-screen flex flex-col justify-between pt-32 pb-16 overflow-hidden">
         {/* Cinematic Web MP4 Video Background with Crystal-Clear 4K View */}
         <HeroVideoBackground
-          videoSrc="/videos/dubai-skyline.mp4"
+          videoSrc="/videos/dubai-skyline-1080p.mp4"
           posterUrl="/videos/dubai-poster.jpg"
-          maxDurationSeconds={210}
         />
 
         {/* Center Aesthetic Hero Content */}
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto text-center space-y-7">
-          {/* Subtle Prestige Partner Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18181B]/60 border border-[#C5A880]/30 text-[#E8DCC4] text-[11px] font-medium tracking-[0.2em] uppercase backdrop-blur-md shadow-2xl">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A880] animate-ping" />
-            <span>Dubai’s Premier Off-Plan & Luxury Portfolio</span>
-            <span className="text-[#C5A880]/60 hidden sm:inline">•</span>
-            <span className="text-[#C5A880] font-semibold hidden sm:inline">Emaar | Sobha | DAMAC | Omniyat</span>
-          </div>
-
           {/* Majestic Hero Headline */}
           <div className="space-y-4 max-w-4xl mx-auto">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight leading-[1.12] font-['Italiana',serif]">

@@ -9,14 +9,14 @@ interface HeroVideoBackgroundProps {
 
 export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
   posterUrl = '/videos/dubai-poster.jpg',
-  videoSrc = '/videos/dubai-skyline.mp4',
-  maxDurationSeconds = 210, // ~3.5 minutes limit plan
+  videoSrc = '/videos/dubai-skyline-1080p.mp4',
+  maxDurationSeconds,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(maxDurationSeconds);
+  const [duration, setDuration] = useState(0);
 
   // Guarantee browser autoplay by setting defaultMuted and muted explicitly on DOM element
   useEffect(() => {
@@ -67,8 +67,8 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
     const time = video.currentTime;
     setCurrentTime(time);
 
-    // Limit playback plan to around 3.5 minutes (210 seconds) then loop smoothly
-    if (time >= maxDurationSeconds) {
+    // Only manually loop if maxDurationSeconds is explicitly provided
+    if (maxDurationSeconds && time >= maxDurationSeconds) {
       video.currentTime = 0;
       video.play().catch(() => {});
     }
@@ -119,7 +119,15 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={(e) => {
           const vid = e.currentTarget;
-          setDuration(Math.min(vid.duration || maxDurationSeconds, maxDurationSeconds));
+          if (vid.duration && !isNaN(vid.duration)) {
+            setDuration(maxDurationSeconds ? Math.min(vid.duration, maxDurationSeconds) : vid.duration);
+          }
+        }}
+        onDurationChange={(e) => {
+          const vid = e.currentTarget;
+          if (vid.duration && !isNaN(vid.duration)) {
+            setDuration(maxDurationSeconds ? Math.min(vid.duration, maxDurationSeconds) : vid.duration);
+          }
         }}
         className="w-full h-full object-cover object-center filter brightness-[0.78] contrast-[1.06] saturate-[1.12] transition-opacity duration-1000"
       />
