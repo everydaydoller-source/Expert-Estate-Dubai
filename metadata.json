@@ -1,0 +1,7 @@
+{
+  "name": "Luxury Dubai Estate",
+  "description": "Luxury Dubai Estate is a premier luxury real estate and off-plan advisory portal featuring exclusive penthouses, beachfront villas, master developer showcases, and high-yield investor intelligence in Dubai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
